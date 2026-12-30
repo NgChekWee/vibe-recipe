@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover recipes by keyword, pantry ingredients, cuisine, diet, and cooking time — powered by Spoonacular."
+    />
+    <title>Table &amp; Thyme — Recipe Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./" class="brand" id="brandLink" aria-label="Table and Thyme Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21v-7" />
+              <path d="M12 14c-4.5 0-7-2.8-7-7 3.8 0 6.5 1.8 7 5" />
+              <path d="M12 14c4.5 0 7-2.8 7-7-3.8 0-6.5 1.8-7 5" />
+              <path d="M12 10V4" />
+            </svg>
+          </span>
+          <span class="brand-name">Table &amp; Thyme</span>
+        </a>
+
+        <nav class="header-nav" aria-label="View switch">
+          <button type="button" class="nav-tab is-active" id="discoverTab" aria-pressed="true">
+            Discover
+          </button>
+          <button type="button" class="nav-tab" id="savedTab" aria-pressed="false">
+            Saved
+            <span class="saved-badge" id="savedCount" aria-label="saved recipes count">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroHeading">
+        <div class="container hero-inner">
+          <p class="hero-eyebrow">Recipe Finder</p>
+          <h1 id="heroHeading" class="hero-title">Find something wonderful to cook tonight.</h1>
+          <p class="hero-subtitle">
+            Search thousands of recipes by dish, pantry ingredients, cuisine, diet, or the time you have.
+          </p>
+
+          <form class="search-panel" id="searchForm" role="search" novalidate>
+            <div class="mode-toggle" role="group" aria-label="Search mode">
+              <button type="button" class="mode-btn is-active" data-mode="query" aria-pressed="true">
+                By dish
+              </button>
+              <button type="button" class="mode-btn" data-mode="ingredients" aria-pressed="false">
+                By ingredients
+              </button>
+            </div>
+
+            <div class="search-bar">
+              <label for="searchInput" class="sr-only" id="searchLabel">
+                Search for a recipe
+              </label>
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="searchInput"
+                name="query"
+                class="search-input"
+                placeholder="Try pasta, ramen, roasted vegetables..."
+                autocomplete="off"
+                maxlength="160"
+              />
+              <button type="submit" class="btn btn-primary search-submit" id="searchBtn">
+                Search
+              </button>
+            </div>
+
+            <div class="filters-row" aria-label="Recipe filters">
+              <div class="filter-group">
+                <label for="cuisineSelect" class="filter-label">Cuisine</label>
+                <select id="cuisineSelect" name="cuisine" class="filter-select">
+                  <option value="">Any cuisine</option>
+                  <option value="italian">Italian</option>
+                  <option value="mexican">Mexican</option>
+                  <option value="japanese">Japanese</option>
+                  <option value="chinese">Chinese</option>
+                  <option value="thai">Thai</option>
+                  <option value="indian">Indian</option>
+                  <option value="korean">Korean</option>
+                  <option value="mediterranean">Mediterranean</option>
+                  <option value="french">French</option>
+                  <option value="greek">Greek</option>
+                  <option value="american">American</option>
+                  <option value="middle eastern">Middle Eastern</option>
+                  <option value="spanish">Spanish</option>
+                  <option value="vietnamese">Vietnamese</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="dietSelect" class="filter-label">Diet</label>
+                <select id="dietSelect" name="diet" class="filter-select">
+                  <option value="">Any diet</option>
+                  <option value="vegetarian">Vegetarian</option>
+                  <option value="vegan">Vegan</option>
+                  <option value="gluten free">Gluten Free</option>
+                  <option value="pescetarian">Pescetarian</option>
+                  <option value="ketogenic">Ketogenic</option>
+                  <option value="paleo">Paleo</option>
+                  <option value="whole30">Whole30</option>
+                  <option value="low fodmap">Low FODMAP</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="timeSelect" class="filter-label">Ready in</label>
+                <select id="timeSelect" name="maxReadyTime" class="filter-select">
+                  <option value="">Any time</option>
+                  <option value="15">Under 15 min</option>
+                  <option value="30">Under 30 min</option>
+                  <option value="45">Under 45 min</option>
+                  <option value="60">Under 60 min</option>
+                </select>
+              </div>
+
+              <button type="button" class="btn-link reset-btn" id="resetBtn" hidden>
+                Clear filters
+              </button>
+            </div>
+          </form>
+
+          <div class="suggestions" aria-label="Quick search ideas">
+            <span class="suggestions-label">Popular:</span>
+            <button type="button" class="chip" data-chip="Pasta">Pasta</button>
+            <button type="button" class="chip" data-chip="Tacos">Tacos</button>
+            <button type="button" class="chip" data-chip="Stir Fry">Stir Fry</button>
+            <button type="button" class="chip" data-chip="Soup">Soup</button>
+            <button type="button" class="chip" data-chip="Salad">Salad</button>
+            <button type="button" class="chip" data-chip="Curry">Curry</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-section" aria-label="Recipe results">
+        <div class="container">
+          <div class="alert alert-error" id="errorBanner" role="alert" hidden>
+            <span class="alert-text" id="errorText"></span>
+            <button type="button" class="alert-dismiss" id="errorDismiss" aria-label="Dismiss message">
+              &times;
+            </button>
+          </div>
+
+          <div class="results-meta" id="resultsMeta" aria-live="polite" hidden>
+            <h2 class="results-heading" id="resultsHeading"></h2>
+            <span class="results-count" id="resultsCount"></span>
+          </div>
+
+          <div class="recipe-grid" id="recipeGrid"></div>
+
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 11h16a1 1 0 0 1 1 1 8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8 1 1 0 0 1 1-1Z" />
+                <path d="M8 7c0-1 .8-1.5.8-2.5S8 3 8 3" />
+                <path d="M12 7c0-1 .8-1.5.8-2.5S12 3 12 3" />
+                <path d="M16 7c0-1 .8-1.5.8-2.5S16 3 16 3" />
+              </svg>
+            </div>
+            <h2 class="empty-title" id="emptyTitle">Ready when you are</h2>
+            <p class="empty-body" id="emptyBody">
+              Search by dish, list a few ingredients from your kitchen, or pick a popular idea above to get started.
+            </p>
+          </div>
+
+          <div class="load-more-wrap" id="loadMoreWrap" hidden>
+            <button type="button" class="btn btn-secondary" id="loadMoreBtn">
+              Load more recipes
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Table &amp; Thyme &middot; Crafted with plain HTML, CSS &amp; JavaScript.</p>
+        <p>
+          Recipe data provided by
+          <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener noreferrer">Spoonacular API</a>.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Recipe Detail Modal -->
+    <div
+      class="modal-backdrop"
+      id="recipeModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="modal-dialog" role="document">
+        <button
+          type="button"
+          class="modal-close"
+          id="modalClose"
+          aria-label="Close recipe details"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="recipe.js" defer></script>
+  </body>
+</html>

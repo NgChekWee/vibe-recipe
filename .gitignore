@@ -1,0 +1,15 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Local key file (remove once moved to .env and Vercel env vars)
+spoonacular key.txt
+
+# Vercel & Node
+.vercel
+node_modules
+
+# OS files
+.DS_Store
+Thumbs.db
